@@ -1,7 +1,7 @@
 # Buckshot Tracker
 
 Terminal UI for Buckshot Roulette that tracks game information like current shell, cell phone hints, inverter usage, etc. It has both
-singleplayer and multiplayer compatibility.
+singleplayer and multiplayer compatibility. Singleplayer has been thoroughly tested, but multiplayer has not.
 
 The tracker only keeps track of information that you should already know. It does not tell you the distribution of bullets in the barrel.
 It does not tell you the cell phone hints or magnifying glass results that other players have seen. It is designed to take the annoying part of the game

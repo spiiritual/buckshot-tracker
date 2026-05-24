@@ -236,13 +236,20 @@ func _track_sequence() -> void:
 			flipped = current_sequence[0] != last_sequence[0]
 
 		if flipped:
-			if pending_item_name == "inverter":
+			var inferred_inverter := pending_item_name == "inverter" or _only_first_shell_changed(last_sequence, current_sequence)
+			if inferred_inverter:
+				if pending_item_name != "inverter":
+					_write_event("item_used", {
+						"item": "inverter",
+						"source": "inferred_sequence_flip",
+					})
 				_write_event("chamber_state_changed", {
 					"before_shell": last_sequence[0],
 					"after_shell": current_sequence[0],
 					"before": last_sequence,
 					"after": current_sequence,
 					"caused_by": "inverter",
+					"detection": "item_animation" if pending_item_name == "inverter" else "sequence_flip",
 				})
 			else:
 				_write_event("sequence_reordered", {
@@ -257,6 +264,16 @@ func _track_sequence() -> void:
 			})
 
 	last_sequence = current_sequence
+
+func _only_first_shell_changed(before: Array, after: Array) -> bool:
+	if before.size() != after.size():
+		return false
+	if before.is_empty():
+		return false
+	for i in range(1, before.size()):
+		if before[i] != after[i]:
+			return false
+	return before[0] != after[0]
 
 func _track_shell_eject_stat() -> void:
 	if !is_instance_valid(round_manager) or round_manager.playerData == null:
