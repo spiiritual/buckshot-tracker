@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "buckshit"
+version = "0.1.0"
+description = "On-demand Buckshot Roulette tracker TUI for multiplayer and singleplayer"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ruff==0.15.14",
+    "textual>=0.61.0",
+]
+
+[project.scripts]
+buckshot-tracker = "buckshot_tracker.main:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/buckshot_tracker"]
